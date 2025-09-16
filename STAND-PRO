@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empresa de Stands</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; line-height: 1.6; color: #333; scroll-behavior: smooth; }
+    a { text-decoration: none; }
+
+    /* Navegación */
+    nav {
+      position: fixed; top: 0; width: 100%; background: #0d6efd; color: #fff; padding: 15px 20px; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a { color: #fff; margin-left: 20px; font-weight: 600; transition: 0.3s; }
+    nav a:hover { color: #ffc107; }
+
+    /* Header */
+    header {
+      background: url('https://via.placeholder.com/1600x900') no-repeat center center/cover;
+      color: #fff; text-align: center; padding: 160px 20px 120px;
+      position: relative;
+    }
+    header::after {
+      content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.5);
+    }
+    header h1, header p, header a { position: relative; z-index: 1; }
+    header h1 { font-size: 3em; margin-bottom: 20px; }
+    header p { font-size: 1.5em; margin-bottom: 30px; }
+    header a {
+      background: #ffc107; color: #000; padding: 15px 30px; border-radius: 50px; font-weight: bold;
+      transition: 0.3s;
+    }
+    header a:hover { background: #e0a800; }
+
+    /* Secciones */
+    section { padding: 100px 20px; max-width: 1200px; margin: auto; opacity: 0; transform: translateY(50px); transition: all 1s ease-in-out; }
+    section.visible { opacity: 1; transform: translateY(0); }
+    h2 { text-align: center; margin-bottom: 50px; font-size: 2.5em; color: #0d6efd; }
+
+    /* Grid y tarjetas */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+    .card { background: #f8f9fa; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .card:hover { transform: translateY(-5px); }
+    .card h3 { color: #0d6efd; margin-bottom: 15px; }
+
+    /* Portafolio */
+    .portfolio img { width: 100%; border-radius: 15px; transition: transform 0.3s; }
+    .portfolio img:hover { transform: scale(1.05); }
+
+    /* Testimonios */
+    .testimonial { background: #e9ecef; padding: 25px; border-radius: 15px; font-style: italic; box-shadow: 0 5px 10px rgba(0,0,0,0.05); transition: transform 0.3s; }
+    .testimonial:hover { transform: translateY(-5px); }
+
+    /* Formulario */
+    form input, form textarea {
+      width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 10px; font-size: 1em;
+      transition: border 0.3s;
+    }
+    form input:focus, form textarea:focus { border-color: #0d6efd; outline: none; }
+    form button { background: #0d6efd; color: #fff; border: none; padding: 15px 25px; font-size: 1em; cursor: pointer; border-radius: 50px; transition: background 0.3s; }
+    form button:hover { background: #0056b3; }
+
+    /* Footer */
+    footer { text-align: center; padding: 40px 20px; background: #f8f9fa; margin-top: 50px; }
+
+    /* WhatsApp flotante */
+    .whatsapp { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+    .whatsapp a {
+      display: block; background: #25D366; color: #fff; padding: 15px 20px; border-radius: 50px; font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: transform 0.3s;
+    }
+    .whatsapp a:hover { transform: translateY(-5px); }
+
+    /* Responsive header */
+    @media(max-width:768px){ header h1{font-size:2em;} header p{font-size:1.2em;} }
+  </style>
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav>
+    <div><strong>[Nombre de tu empresa]</strong></div>
+    <div>
+      <a href="#sobre-nosotros">Sobre Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <!-- Inicio -->
+  <header>
+    <h1>Transformamos tu marca en experiencias inolvidables</h1>
+    <p>Creamos stands únicos que atraen, impactan y venden.</p>
+    <a href="#contacto">Solicita tu presupuesto</a>
+  </header>
+
+  <!-- Sobre Nosotros -->
+  <section id="sobre-nosotros">
+    <h2>Nuestra pasión: hacer que tu marca destaque</h2>
+    <p>En <strong>[Nombre de tu empresa]</strong> diseñamos y construimos stands que no solo muestran tu marca, sino que crean experiencias memorables para tus visitantes. Nuestro equipo combina creatividad, tecnología y sostenibilidad para entregar soluciones innovadoras en cada proyecto.</p>
+    <div class="grid">
+      <div class="card">Diseño 100% personalizado</div>
+      <div class="card">Materiales sostenibles y ecoeficientes</div>
+      <div class="card">Montaje rápido y modular</div>
+      <div class="card">Integración tecnológica interactiva</div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <h2>Lo que podemos hacer por ti</h2>
+    <div class="grid">
+      <div class="card"><h3>Diseño de Stands Personalizados</h3><p>Desde la idea inicial hasta los detalles finales, creamos stands que reflejan la identidad de tu marca y atraen a tu público objetivo.</p></div>
+      <div class="card"><h3>Montaje y Desmontaje Rápido</h3><p>Nuestros stands están pensados para adaptarse a cualquier espacio y ser montados sin complicaciones, ahorrando tiempo y esfuerzo.</p></div>
+      <div class="card"><h3>Integración Tecnológica</h3><p>Incorporamos pantallas, realidad aumentada y elementos interactivos para que tu stand destaque y genere engagement real.</p></div>
+      <div class="card"><h3>Asesoría Integral</h3><p>Te acompañamos en todo el proceso, asegurando que tu inversión tenga un retorno tangible y que tu stand cumpla todos tus objetivos.</p></div>
+    </div>
+  </section>
+
+  <!-- Portafolio -->
+  <section id="portafolio">
+    <h2>Nuestros trabajos hablan por sí mismos</h2>
+    <div class="grid portfolio">
+      <img src="https://via.placeholder.com/400x300" alt="Proyecto 1">
+      <img src="https://via.placeholder.com/400x300" alt="Proyecto 2">
+      <img src="https://via.placeholder.com/400x300" alt="Proyecto 3">
+      <img src="https://via.placeholder.com/400x300" alt="Proyecto 4">
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section id="testimonios">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="grid">
+      <div class="testimonial">“Gracias a [Nombre de tu empresa], nuestro stand fue el centro de atención en la feria. ¡Impactante!” – Cliente X</div>
+      <div class="testimonial">“Su creatividad y profesionalidad nos ayudaron a destacar entre decenas de competidores. Totalmente recomendable.” – Cliente Y</div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <h2>Hablemos de tu próximo stand</h2>
+    <p>Estamos listos para ayudarte a crear un stand que marque la diferencia. Déjanos tus datos y nos pondremos en contacto contigo rápidamente.</p>
+    <form action="mailto:tuemail@empresa.com" method="post" enctype="text/plain">
+      <input type="text" name="nombre" placeholder="Nombre" required>
+      <input type="email" name="email" placeholder="Correo electrónico" required>
+      <input type="tel" name="telefono" placeholder="Teléfono" required>
+      <textarea name="mensaje" placeholder="Mensaje" rows="5" required></textarea>
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <!-- WhatsApp flotante -->
+  <div class="whatsapp">
+    <a href="https://wa.me/34600000000" target="_blank">WhatsApp</a>
+  </div>
+
+  <footer>
+    &copy; 2025 [Nombre de tu empresa]. Todos los derechos reservados.
+  </footer>
+
+  <!-- Animación al hacer scroll -->
+  <script>
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+          section.classList.add('visible');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
